@@ -13,6 +13,24 @@
 
 All whitespace is semantically equivalent to a single space ` `.
 
+## Constants
+
+The following names are reserved for predefined constants:
+
+- `true` = `1`
+- `false` = `0`
+- `any` = a state matcher which matches any state
+- `N` = `[0, 1]` ("north")
+- `S` = `[0, -1]` ("south")
+- `E` = `[1, 0]` ("east")
+- `W` = `[-1, 0]` ("west")
+- `NE` = `[1, 1]` ("northeast")
+- `SE` = `[1, -1]` ("southeast")
+- `NW` = `[-1, 1]` ("northwest")
+- `SW` = `[-1, -1]` ("southwest")
+- `U` = `[0, 0, 1]` ("up")
+- `D` = `[0, 0, -1]` ("down")
+
 ## Types
 
 NDCA is dynamically typed.
