@@ -135,11 +135,14 @@ TODO: for loops? iteration?
 
 ## Directives
 
-Directives must be top-level; i.e. they cannot appear nested inside of other directives or code blocks. Most directives take only a single value, but some have special syntax. Each directive can only appear at most once. `@ndca` is required; all directives are optional. `@author`, `@designer`, and `@year` all default to `"Unknown"` and `@description` defaults to an empty string; the default values for all other directives are shown below.
+Directives must be top-level; i.e. they cannot appear nested inside of other directives or code blocks. Most directives take only a single value, but some have special syntax. Each directive can only appear at most once. `@ndca` and `@name` are required; all directives are optional. `@author`, `@designer`, and `@year` all default to `"Unknown"`; `@description` and `@url` default to an empty string; the default values for all other directives are shown below.
 
 ```
 // Version of NDCA that this rule was written for
 @ndca 0
+
+// Name of automaton rule
+@name "CA Name"
 
 // Name of person who wrote this file
 @author "Your Name"
@@ -149,6 +152,9 @@ Directives must be top-level; i.e. they cannot appear nested inside of other dir
 
 // Year that this automaton was first described
 @year "2020"
+
+// Link to research paper, forum post, or wiki page describing this automaton
+@url "https://www.example.com/"
 
 // A multiline description of this automaton
 @description "
