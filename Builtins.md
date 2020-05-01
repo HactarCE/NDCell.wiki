@@ -122,6 +122,6 @@ _No arguments. Returns an [integer]._
 
 `.len` returns the length of this vector, which is an integer from `1` to `6`. (E.g. `[1, -1, 0].len` returns `3`.)
 
-[integer]: Types.md#integer
-[cell state]: Types.md#cell-state
-[vector]: Types.md#vector
+[integer]: Types#integer
+[cell state]: Types#cell-state
+[vector]: Types#vector

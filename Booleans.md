@@ -23,8 +23,8 @@ The following boolean operations are supported (where `a` and `b` are types that
 
 All of these operations automatically convert their arguments to booleans first.
 
-[integer]: Types.md#integer
-[cell state]: Types.md#cell-state
-[vector]: Types.md#vector
+[integer]: Types#integer
+[cell state]: Types#cell-state
+[vector]: Types#vector
 
-[`bool()`]: Builtins.md#bool
+[`bool()`]: Builtins#bool

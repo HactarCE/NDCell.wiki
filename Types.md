@@ -78,10 +78,10 @@ For most operations, when an operation is applied between vectors of different l
 
 When comparing vectors, the shorter vector is first extended using `0`. A comparison between vectors compares all components, and is true only if that comparison is true for all components. For example `[-1, 0] < [0, 1]` is true because `-1 < 1` and `0 < 1` are both true. `[-1, 1] < [0, 1]`, however, is false because `0 < 0` is false.
 
-[integer]: Types.md#integer
-[cell state]: Types.md#cell-state
-[vector]: Types.md#vector
+[integer]: Types#integer
+[cell state]: Types#cell-state
+[vector]: Types#vector
 
-[integer-methods]: Builtins.md#integer-methods
-[cell-state-methods]: Builtins.md#cell-state-methods
-[vector-methods]: Builtins.md#vector-methods
+[integer-methods]: Builtins#integer-methods
+[cell-state-methods]: Builtins#cell-state-methods
+[vector-methods]: Builtins#vector-methods
