@@ -27,4 +27,4 @@ All of these operations automatically convert their arguments to booleans first.
 [cell state]: Types.md#cell-state
 [vector]: Types.md#vector
 
-[bool()]: Builtins.md#bool
+[`bool()`]: Builtins.md#bool
