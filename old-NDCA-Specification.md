@@ -3,10 +3,10 @@
 ## Basic symbols/syntax
 
 - `@` is used for [directives](#directives)
-- `#` is used for [tags](#tags)
+- `#` is used for [tags](#tags) and state IDs
 - `()` groups an expression or calls a function
-- `[]` contains a comma-separated list or [vector](#vector)
-- `{}` contains a code block
+- `[]` contains a comma-separated [vector](#vector)
+- `{}` contains a comma-separated [list](#list)
 - `"abc"` and `'abc'` are both [strings](#strings)
 - `//` begins a comment, which ends at the end of the line
 - `/*` begins a block comment, which ends at the next `*/`
@@ -33,7 +33,7 @@ The following names are reserved for predefined constants:
 
 ## Types
 
-NDCA is dynamically typed.
+NDCA is statically typed.
 
 Types:
 
@@ -47,7 +47,24 @@ Types:
 - state matcher
 - pattern matcher
 
+### Common operations
+
+All types support the following comparisons:
+
+- `a == b`
+- `a != b`
+
+These always return `1` (`true`) if `a` and `b` are equal and `0` (`false`) if they are not. Two values can only be compared if they are the same type, or if one type can be automatically converted into the other.
+
+### Automatic type conversions
+
+Numbers are automatically converted into vectors when used where a vector is expected. The resulting vector has the original numeric value along all axis. For example, converting `3` to a vector in a 2D automaton results in `[3, 3]`.
+
+Tags are automatically converted to state matchers when used where a state matcher is expected.
+
 ### Numbers
+
+All numbers are signed 32-bit integers.
 
 Numbers support basic math operations:
 
@@ -56,11 +73,13 @@ Numbers support basic math operations:
 - Multiplication: `a * b`
 - Division: `a / b` (rounds down)
 - Modulo: `a % b` (always positive)
+- Exponentiation: `a ** b`
+- Negation: `-a`
 - Bitshift: `a << b`, `a >> b`
 - Bitwise AND: `a & b`
 - Bitwise OR: `a | b`
 - Bitwise XOR: `a ^ b`
-- Exponentiation: `a ** b`
+- Bitwise complement: `~a`
 
 Numbers can be compared:
 
@@ -71,25 +90,52 @@ Numbers can be compared:
 - `a <= b`
 - `a >= b`
 
-There are four unary operators for numbers:
+There are three unary functions which operate on numbers:
 
-- Negation: `-a`
 - Logical NOT: `not(a)`
+    + equivalent to `a == 0`
 - Convert to boolean: `bool(a)`
-    + equivalent to `a != 0` or `a != false`
+    + equivalent to `a != 0`
 - Absolute value: `abs(a)`
+
+To get the cell state with a given numeric ID, use the unary `#` operator:
+
+- `#10`
+- `#(a)` - use parentheses when value is stored in a variable
 
 ### Vectors
 
-TODO: vector operations? index by axis?
+All vectors have the same number of dimensions as the automaton. Unspecified vector components are initialized to zero.
+
+Vectors support all of the same math operations as numbers, which operate elementwise. For example, `[1, 2, 3] + [4, 4, -1]` is `[5, 6, 2]`.
+
+Vectors support only two comparison operations:
+
+- `a == b`
+- `a != b`
+
+Vectors support the same three unary functions as numbers:
+
+- Logiical NOT: `not(a)`
+    + equivalent to `a == 0`
+- Convert to boolean: `bool(a)`
+    + equivalent to `a != 0`
+- Absolute value: `abs(a)`
+    + operates elementwise; returns a vector
+
+Each component of a vector is a signed 32-bit integer and can be accessed individually using the name of the axis:
+
+- Vector component access: `my_vector.X`
+
+Vector "swizzling" is supported. For example `my_vector.XZY` returns `my_vector` but with the Y and Z components swapped.
 
 ### States
 
-States can be constructed from a number using the `#` prefix. For example, `#10` is the state with id 10, and `#(some_number)` is the state with id stored in the variable `some_number`. Note that when constructing a state from a number stored in a variable (e.g. `#(some_variable)`) or as a result from an expression (e.g. `#(2 + 3)`), parentheses are required.
+States can be constructed from a number using the `#` prefix. For example, `#10` is the state with ID 10, and `#(some_number)` is the state with ID stored in the variable `some_number`. Note that when constructing a state from a number stored in a variable (e.g. `#(some_variable)`) or as a result from an expression (e.g. `#(2 + 3)`), parentheses are required.
 
 States have tag attributes, which are numbers. To get the value of a tag, write the state followed by the tag. For example, `state#tag_name` returns the value of `#tag_name` on `state`.
 
-When used with `is` or any of the set operators `&`, `|`, `^`, or `~`, a state automatically coerces to a state matcher that is `true` for its own state and `false` for all other states. For example, `#10 | #15` matches only the state with id 10 and the state with id 15.
+When used with `is` or any of the set operators `&`, `|`, `^`, or `~`, a state automatically coerces to a state matcher that is `true` for its own state and `false` for all other states. For example, `#10 | #15` matches only the state with ID 10 and the state with ID 15, and `~#10` matches any state with an ID other than 10.
 
 ### Tags
 
@@ -109,7 +155,7 @@ TODO
 
 ### Lists
 
-A list is defined using square brackets `[]`, with commas between elements. A trailing comma is allowed. For example, `[1, 2, 3]` is a list of the numbers 1, 2, and 3. A list containing only numbers is also a [vector](#vector).
+A list is defined using curly braces `{}`, with commas between elements. A trailing comma is allowed. For example, `{1, 2, 3}` is a list of the numbers 1, 2, and 3. A list must contain only one data type.
 
 `start..end` constructs a list of numbers ranging from `start` to `end`, including both endpoints; for example, `1..5` is equivalent to `[1, 2, 3, 4, 5]`
 
@@ -125,7 +171,7 @@ TODO: list slicing using ranges? Pythonesque negative indices?
 
 When a state, tag, or tag value is used with `is` or any of the set operators `&`, `|`, `^`, or `~`, it is first converted to a state matcher according to the following rules.
 
-- `#10` matches only the state with id 10
+- `#10` matches only the state with ID 10
 - `#tag_name` matches any state with a nonzero tag value for `#tag_name`
 - `#tag_name:value` matches any state with the tag value `#tag_name:value`
 
@@ -141,15 +187,15 @@ Variables can be created or modified using `set var_name = expression`. Variable
 
 ## Control flow
 
-There are several control flow constructs. `<condition>` stands for an expression which evaluates to a number; it is considered falsey if it is zero and truthy if it is nonzero.
+There are several control flow constructs, modelled. `<condition>` stands for an expression which evaluates to a number, vector, or list; it is considered falsey if it is zero/empty and truthy if it is nonzero/nonempty.
 
-- `if <condition> { ... }`
-- `if <condition> { ... } else { ... }`
-- `if <condition1> { ... } else if <condition2> { ... }`
-- `if <condition1> { ... } else if <condition2> { ... } else { ... }`
-- `while <condition> { ... }`
+- `if <condition> then ... end`
+- `if <condition> then ... else ... end`
+- `if <condition1> then ... else if <condition2> then ... end`
+- `if <condition1> then ... else if <condition2> then ... else ... end`
+- `while <condition> do ... end`
 
-TODO: for loops? iteration?
+TODO: iterators/for loops and `switch` statement
 
 ## Directives
 
@@ -189,13 +235,15 @@ Blank lines are trimmed from the beginning and end of this description.
 @dim 2
 
 // Neighborhood radius
-@range 1
+@radius 1
 
 // Cell states
-@states [ #dead, #alive ]
+@states { #dead, #alive }
 
-// Transition function
-@transition { remain }
+// Transition function, terminated by keyword `end`
+@transition
+  remain
+end
 ```
 
 If `@author` is specified but not `@designer`, `@designer` will be the same as `@author`.
@@ -208,7 +256,7 @@ Two directives, `@states` and `@transition`, do not take a simple value. Both ar
 
 State properties:
 
-- a state id (e.g. `#10`), which forces the state id
+- a state ID (e.g. `#10`), which forces the state ID
 - a tag (e.g. `#tag_name`), which is equivalent to `#tag_name:1`
 - a tag value (e.g. `#tag_name:10` or `#tag_value:value_name`), which gives the state the given value for that tag.
 
@@ -219,6 +267,8 @@ The transition function contains code that is executed to determine the next sta
 - `this` is the state of the center cell
 - `napkin` is the patten of cells in the surrounding region
 
+TODO: allow napkin mask (i.e. neighborhood) to be modified
+
 ## Style
 
 Due to the decision-tree-like nature of many cellular automata, NDCA code may make quite heavy use of nesting. For this reason, NDCA files should be indented with 2 spaces per indent level.
@@ -227,4 +277,4 @@ Lines longer than 80 characters should be avoided, either by rewriting or by spl
 
 The description should be wrapped to ~80 characters, and paragraphs should be separated by a blank line. In the future, basic markdown syntax may be supported.
 
-If any state has multiple properties, then the members of `@states` should be split so that each state is specified on its own line.
+If any state has multiple tags, then the members of `@states` should be split so that each state is specified on its own line.
