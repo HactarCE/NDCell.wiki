@@ -15,7 +15,8 @@
     + [Vector methods](#vector-methods)
         * [`.x`, `.y`, `.z`, `.w`, `.u`, and `.v`](#x-y-z-w-u-and-v)
         * [`.len`](#len)
-
+        * [`.sum`](#sum)
+        * [`.product`](#product)
 
 ## Constants
 
@@ -125,3 +126,15 @@ _No arguments. Returns an [integer]._
 [integer]: Types#integer
 [cell state]: Types#cell-state
 [vector]: Types#vector
+
+#### `.sum`
+
+_No arguments. Returns an [integer]._
+
+`.sum` returns the sum of the components of this vector. (E.g. `[1, -5, 12].sum` is `8`.) Combined with elementwise multiplication, this can be used to compute a [dot product](https://en.wikipedia.org/wiki/Dot_product) of two vectors: `(a * b).sum`.
+
+#### `.product`
+
+_No arguments. Returns an [integer]._
+
+`.product` returns the product of the components of this vector. (E.g. `[1, -5, 12].product` is `-60`.)
