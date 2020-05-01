@@ -22,12 +22,14 @@
 
 ### Integer constants
 
-| Name     | Value                    |
-|:---------|:-------------------------|
-| `FALSE`  | `0`                      |
-| `TRUE`   | `1`                      |
-| `NDIM`   | the number of dimensions |
-| `STATES` | the number of states     |
+| Name      | Value                                                       |
+|:----------|:------------------------------------------------------------|
+| `FALSE`   | `0`                                                         |
+| `TRUE`    | `1`                                                         |
+| `NDIM`    | the number of dimensions                                    |
+| `STATES`  | the number of states                                        |
+| `MAX_INT` | the largest representable integer (`9223372036854775807`)   |
+| `MIN_INT` | the smallest representable integer (`-9223372036854775808`) |
 
 ### Vector constants
 
